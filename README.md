@@ -43,6 +43,7 @@ if (l.state === "ready" && l.root === b.root) {
 |---|---|
 | `missChance(files, bad, sample)` | The chance that a random sample misses every bad file. |
 | `sampleFor(files, bad, chance)` | The smallest sample that keeps this chance at or below a limit. |
+| `pickKeys(root, keys, positions)` | A key file with only the selected keys, for example the sample. |
 
 ## What it cannot do
 

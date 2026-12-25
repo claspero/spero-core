@@ -11,3 +11,9 @@ test("the smallest sample for a chance", () => {
 	const n = core.sampleFor(25, 5, 0.06); assert.equal(n, 10); assert.ok(core.missChance(25, 5, n - 1) > 0.06);
 	assert.equal(core.sampleFor(25, 5, 0), 21); assert.equal(core.sampleFor(25, 5, 1), 0); assert.throws(() => core.sampleFor(25, 0, 0.1)); assert.throws(() => core.sampleFor(25, 5, NaN));
 });
+const about = { copy: core.b64(new Uint8Array(16)), batch: 1, cluster: "devnet" as const };
+const make = () => core.lockFiles(["one", "two", "three"].map((s) => new File([s], `${s}.csv`)), about);
+test("a key file for the sample has no other key", async () => {
+	const l = await make(), k = core.readKeys(core.pickKeys(l.root, l.keys, [0, 2]), l.root);
+	assert.deepEqual(k.keys, { 0: l.keys[0], 2: l.keys[2] }); assert.throws(() => core.pickKeys(l.root, l.keys, [3]), /file 4/);
+});

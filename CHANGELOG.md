@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.4.0
+
+- `pickKeys`: a key file with only the selected keys. It cannot include another key by mistake.
+
 ## v0.3.0
 
 - `sampleFor`: the smallest sample that keeps the chance of a miss at or below a limit.

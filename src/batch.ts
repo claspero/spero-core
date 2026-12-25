@@ -41,6 +41,12 @@ export function readKeys(v: unknown, root: string): KeyFile {
 	if (k.root !== root) throw new Error("This key file is for a different batch.");
 	return k;
 }
+/** A key file with only the keys at `positions`, for example the sample. */
+export function pickKeys(root: string, keys: Record<string, string>, positions: number[]): KeyFile {
+	const out: Record<string, string> = {};
+	for (const i of positions) { if (!Object.hasOwn(keys, i)) throw new Error(`There is no key for file ${i + 1}.`); out[i] = keys[i]; }
+	return { claspero: "keys", v: 1, root, keys: out };
+}
 /** Opens one file. It fails if the key, the encrypted file, or the recording does not match its locked hash. */
 export async function openEntry(e: Entry, data: Blob, key: string): Promise<File> {
 	const raw = unb64(key); if (raw.length !== 32 || (await sha256hex(raw)) !== e.key) throw new Error("The key does not match its locked hash.");

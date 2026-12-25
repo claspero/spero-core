@@ -1,6 +1,6 @@
 {
   "name": "spero-core",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "The library behind Claspero, an encrypted procurement protocol for robot training data on Solana.",
   "license": "Apache-2.0",
   "author": "Claspero",
