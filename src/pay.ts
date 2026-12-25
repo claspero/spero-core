@@ -45,11 +45,11 @@ export function paidIn(t: ParsedTx, to: string, root: string): bigint {
 	const sum = (l: Bal[]) => l.reduce((n, b) => b.mint === USDC && b.owner === to ? n + BigInt(b.uiTokenAmount.amount) : n, 0n), d = sum(t.meta.postTokenBalances) - sum(t.meta.preTokenBalances); return d > 0n ? d : 0n;
 }
 export type Payment = { signature: string; from: string; amount: bigint; final: boolean };
-export async function payments(m: Batch, to: string, root: string): Promise<Payment[]> {
+export async function payments(m: Batch, to: string, root: string, max = 10): Promise<Payment[]> {
 	if (m.cluster !== "devnet") return [];
 	const rows = await rpc<{ signature: string; err: unknown; memo: string | null; confirmationStatus: string }[]>(FULL.devnet, "getSignaturesForAddress", [await payRef(m), { limit: 1000, commitment: "confirmed" }]), out: Payment[] = [];
-	// shortcut: reads the first 10 payments of a batch, raise it if one batch needs more
-	for (const r of rows.reverse().filter((r) => !r.err && r.memo?.includes(payMemo(root))).slice(0, 10)) {
+	// shortcut: reads the first `max` payments of a batch, one request for each. Raise it if one batch needs more
+	for (const r of rows.reverse().filter((r) => !r.err && r.memo?.includes(payMemo(root))).slice(0, max)) {
 		const t = await rpc<ParsedTx | null>(FULL.devnet, "getTransaction", [r.signature, { commitment: "confirmed", encoding: "jsonParsed", maxSupportedTransactionVersion: 0 }]); if (!t) continue;
 		const amount = paidIn(t, to, root); if (amount) out.push({ signature: r.signature, from: t.transaction.message.accountKeys[0].pubkey, amount, final: r.confirmationStatus === "finalized" });
 	}

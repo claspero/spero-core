@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.11.0
+
+- `payments` has a limit that you can raise. The default is 10.
+
 ## v0.10.0
 
 - `copyOwner`: find the operator that got a copy of the brief from its copy number.

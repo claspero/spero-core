@@ -51,6 +51,7 @@ if (l.state === "ready" && l.root === b.root) {
 | `signedBy(receipt)` | Shows which signatures are correct, and refuses one wallet for both sides. |
 | `soldAs(receipt, file)` | Finds a recording that is in a receipt. |
 | `copyOwner(order, text)` | Finds the operator that got a copy of the brief. |
+| `payments(batch, wallet, root, max)` | Reads the USDC payments of a batch. The default limit is 10. |
 
 ## What it cannot do
 

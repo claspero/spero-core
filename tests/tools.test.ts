@@ -52,3 +52,12 @@ test("a copy number shows which operator got the brief", async () => {
 	const { order: o } = await core.sealOrder(brief, "devnet", a.pub, [{ name: "A", key: a.pub, part: "" }, { name: "B", key: b.pub, part: "" }]);
 	assert.equal(core.copyOwner(o, `{"copy":"${o.copies[1].copy}"}`)?.name, "B"); assert.equal(core.copyOwner(o, "no number"), null);
 });
+test("the payment list has a limit that you can raise", async (t) => {
+	const to = core.base58(new Uint8Array(32).fill(3)), root = await core.sha256hex("r"), memo = core.payMemo(root), bal = (amount: string) => [{ mint: core.USDC, owner: to, uiTokenAmount: { amount } }];
+	t.mock.method(globalThis, "fetch", async (_: string, init: RequestInit) => {
+		const list = JSON.parse(init.body as string).method === "getSignaturesForAddress";
+		return Response.json({ result: list ? Array.from({ length: 12 }, (_, i) => ({ signature: `s${i}`, err: null, memo: `[80] ${memo}`, confirmationStatus: "finalized" })) : { transaction: { message: { accountKeys: [{ pubkey: "buyer" }], instructions: [{ programId: core.MEMO, parsed: memo }] } }, meta: { err: null, preTokenBalances: [], postTokenBalances: bal("2") } } });
+	});
+	assert.equal((await core.payments(about, to, root)).length, 10); const all = await core.payments(about, to, root, 100);
+	assert.equal(all.length, 12); assert.equal(core.finalTotal(all), 24n); assert.equal(all[0].signature, "s11");
+});
