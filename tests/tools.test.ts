@@ -17,3 +17,10 @@ test("a key file for the sample has no other key", async () => {
 	const l = await make(), k = core.readKeys(core.pickKeys(l.root, l.keys, [0, 2]), l.root);
 	assert.deepEqual(k.keys, { 0: l.keys[0], 2: l.keys[2] }); assert.throws(() => core.pickKeys(l.root, l.keys, [3]), /file 4/);
 });
+test("a key file opens its own files only", async () => {
+	const l = await make(), b = await core.readBatch(l.file), got: string[] = [];
+	for await (const { index, file } of core.openFiles(b, core.pickKeys(l.root, l.keys, [2, 0]))) got.push(`${index} ${file.name} ${await file.text()}`);
+	assert.deepEqual(got, ["0 one.csv one", "2 three.csv three"]);
+	await assert.rejects(core.openFiles(b, { ...core.pickKeys(l.root, l.keys, []), keys: { 0: l.keys[1] } }).next(), /key does not match/);
+	await assert.rejects(core.openFiles(b, core.pickKeys("0".repeat(64), l.keys, [0])).next(), /different batch/);
+});

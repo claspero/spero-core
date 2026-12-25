@@ -55,3 +55,8 @@ export async function openEntry(e: Entry, data: Blob, key: string): Promise<File
 	if ((await sha256hex(p)) !== e.plain) throw new Error("The recording does not match its locked hash.");
 	return new File([p], e.name);
 }
+/** Opens each file that the key file has a key for. One file at a time, so a large batch does not fill the memory. */
+export async function* openFiles(batch: Awaited<ReturnType<typeof readBatch>>, keyFile: unknown): AsyncGenerator<{ index: number; file: File }> {
+	const { keys } = readKeys(keyFile, batch.root);
+	for (const [index, e] of batch.manifest.files.entries()) if (Object.hasOwn(keys, index)) yield { index, file: await openEntry(e, batch.data(index), keys[index]) };
+}

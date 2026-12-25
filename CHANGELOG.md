@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.5.0
+
+- `openFiles`: open each file that has a key, one at a time.
+
 ## v0.4.0
 
 - `pickKeys`: a key file with only the selected keys. It cannot include another key by mistake.
