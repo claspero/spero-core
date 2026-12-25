@@ -24,3 +24,10 @@ test("a key file opens its own files only", async () => {
 	await assert.rejects(core.openFiles(b, { ...core.pickKeys(l.root, l.keys, []), keys: { 0: l.keys[1] } }).next(), /key does not match/);
 	await assert.rejects(core.openFiles(b, core.pickKeys("0".repeat(64), l.keys, [0])).next(), /different batch/);
 });
+const rules = { min: 10, max: 60, gap: 200, joints: true, frames: true, copies: true }, terms = { consent: true, exclusive: true, resale: false };
+const brief: core.Brief = { task: "Fold a shirt", taskRules: [], rules, batchSize: 3, sampleSize: 2, price: "4.5", days: 7, reviewer: "", terms };
+test("a batch must agree with its brief", async () => {
+	const { manifest: m } = await make(), c: core.Copy = { claspero: "brief", v: 1, ...about, buyer: "", part: "", ...brief };
+	assert.equal(core.batchError(m, c), null); assert.match(core.batchError(m, { ...c, copy: "x" })!, /order copy/);
+	assert.match(core.batchError(m, { ...c, cluster: "mainnet" })!, /network/); assert.match(core.batchError(m, { ...c, batchSize: 25 })!, /3 files.*25/);
+});

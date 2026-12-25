@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.6.0
+
+- `batchError`: compare the order copy, the network and the number of files with the brief.
+
 ## v0.5.0
 
 - `openFiles`: open each file that has a key, one at a time.

@@ -1,6 +1,6 @@
 import { decryptFile, encryptFile } from "./box.ts";
 import { base58, b64, isHash, sha256, sha256hex, text, unb64, utf8, type Bytes } from "./bytes.ts";
-import type { Cluster } from "./brief.ts";
+import type { Cluster, Copy } from "./brief.ts";
 export type Entry = { name: string; size: number; plain: string; cipher: string; key: string };
 export type Manifest = { claspero: "batch"; v: 1; copy: string; batch: number; cluster: Cluster; files: Entry[] };
 export type KeyFile = { claspero: "keys"; v: 1; root: string; keys: Record<string, string> };
@@ -59,4 +59,11 @@ export async function openEntry(e: Entry, data: Blob, key: string): Promise<File
 export async function* openFiles(batch: Awaited<ReturnType<typeof readBatch>>, keyFile: unknown): AsyncGenerator<{ index: number; file: File }> {
 	const { keys } = readKeys(keyFile, batch.root);
 	for (const [index, e] of batch.manifest.files.entries()) if (Object.hasOwn(keys, index)) yield { index, file: await openEntry(e, batch.data(index), keys[index]) };
+}
+/** Compares a batch with the brief that it answers. Null: the order copy, the network and the number of files agree. */
+export function batchError(m: Manifest, c: Copy): string | null {
+	if (m.copy !== c.copy) return "This batch is for a different order copy.";
+	if (m.cluster !== c.cluster) return "This batch is on a different Solana network.";
+	if (m.files.length !== c.batchSize) return `This batch has ${m.files.length} files. The order asks for ${c.batchSize}.`;
+	return null;
 }

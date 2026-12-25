@@ -45,6 +45,7 @@ if (l.state === "ready" && l.root === b.root) {
 | `sampleFor(files, bad, chance)` | The smallest sample that keeps this chance at or below a limit. |
 | `pickKeys(root, keys, positions)` | A key file with only the selected keys, for example the sample. |
 | `openFiles(batch, keyFile)` | Opens each file that has a key, one at a time. |
+| `batchError(manifest, brief)` | Compares a batch with the brief that it answers. |
 
 ## What it cannot do
 
