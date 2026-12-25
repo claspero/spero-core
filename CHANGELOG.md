@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.2.0
+
+- `missChance`: the chance that a random sample misses every bad file.
+
 ## v0.1.0
 
 - Sealed briefs: one numbered copy for each operator.

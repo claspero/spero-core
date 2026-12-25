@@ -37,6 +37,12 @@ if (l.state === "ready" && l.root === b.root) {
 }
 ```
 
+## Tools
+
+| Function | What it does |
+|---|---|
+| `missChance(files, bad, sample)` | The chance that a random sample misses every bad file. |
+
 ## What it cannot do
 
 - It cannot force a payment, a refund, or the release of a key.
