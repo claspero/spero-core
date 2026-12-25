@@ -22,3 +22,7 @@ export async function signedBy(r: Receipt): Promise<{ buyer: boolean; operator: 
 	const t = await receiptText(r), [buyer, operator] = await Promise.all([r.buyer, r.operator].map((s) => s ? validSig(s, t) : false));
 	return { buyer, operator, both: buyer && operator && r.buyer!.address !== r.operator!.address };
 }
+/** The name that this recording has in the receipt, or null. It finds exact copies only. */
+export async function soldAs(r: Receipt, file: Blob): Promise<string | null> {
+	const h = await sha256hex(await file.arrayBuffer()); return r.files.find((f) => f.hash === h)?.name ?? null;
+}

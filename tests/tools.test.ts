@@ -44,3 +44,6 @@ test("a receipt shows who signed it", async () => {
 	assert.deepEqual(await core.signedBy({ ...r, buyer, operator, decision: "rejected" }), { buyer: false, operator: false, both: false });
 	assert.equal((await core.signedBy({ ...r, buyer, operator: buyer })).both, false);
 });
+test("a receipt finds an exact copy of a sold file", async () => {
+	const r = await receipt(); assert.equal(await core.soldAs(r, new Blob(["one"])), "one.csv"); assert.equal(await core.soldAs(r, new Blob(["one "])), null);
+});

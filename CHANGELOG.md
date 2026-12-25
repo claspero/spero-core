@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.9.0
+
+- `soldAs`: find an exact copy of a sold recording.
+
 ## v0.8.0
 
 - `signedBy`: check both signatures of a receipt. One wallet cannot sign for both sides.

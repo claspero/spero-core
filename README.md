@@ -49,6 +49,7 @@ if (l.state === "ready" && l.root === b.root) {
 | `amountDue(price, files)` | The USDC units for a number of files. |
 | `finalTotal(payments)` | The sum of the payments that are final on Solana. |
 | `signedBy(receipt)` | Shows which signatures are correct, and refuses one wallet for both sides. |
+| `soldAs(receipt, file)` | Finds a recording that is in a receipt. |
 
 ## What it cannot do
 
