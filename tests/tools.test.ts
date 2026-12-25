@@ -35,3 +35,12 @@ test("the amount due and the amount paid", () => {
 	assert.equal(core.amountDue("4.5", 25), 112500000n); assert.equal(core.amountDue("free", 25), null); assert.throws(() => core.amountDue("4", 1.5));
 	const p = { signature: "", from: "" }; assert.equal(core.finalTotal([{ ...p, amount: 5n, final: true }, { ...p, amount: 7n, final: false }]), 5n);
 });
+const wallet = async () => { const k = await crypto.subtle.generateKey({ name: "Ed25519" }, true, ["sign", "verify"]) as CryptoKeyPair, address = core.base58(new Uint8Array(await crypto.subtle.exportKey("raw", k.publicKey))); return async (s: string) => core.makeSig(address, new Uint8Array(await crypto.subtle.sign({ name: "Ed25519" }, k.privateKey, core.utf8(s)))); };
+const receipt = async (): Promise<core.Receipt> => ({ claspero: "receipt", v: 1, ...about, root: await core.sha256hex("r"), lock: "sig", date: "2026-12-25", decision: "accepted", sample: [0], failed: [], terms, files: [{ name: "one.csv", hash: await core.sha256hex("one") }] });
+test("a receipt shows who signed it", async () => {
+	const r = await receipt(), t = await core.receiptText(r), [a, b] = await Promise.all([wallet(), wallet()]), buyer = await a(t), operator = await b(t);
+	assert.deepEqual(await core.signedBy(r), { buyer: false, operator: false, both: false });
+	assert.deepEqual(await core.signedBy({ ...r, buyer, operator }), { buyer: true, operator: true, both: true });
+	assert.deepEqual(await core.signedBy({ ...r, buyer, operator, decision: "rejected" }), { buyer: false, operator: false, both: false });
+	assert.equal((await core.signedBy({ ...r, buyer, operator: buyer })).both, false);
+});

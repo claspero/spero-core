@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.8.0
+
+- `signedBy`: check both signatures of a receipt. One wallet cannot sign for both sides.
+
 ## v0.7.0
 
 - `amountDue` and `finalTotal`: compare the price of a batch with its final payments.

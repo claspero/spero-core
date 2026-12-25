@@ -17,3 +17,8 @@ export function readReceipt(v: unknown): Receipt {
 	if (r?.claspero !== "receipt" || r.v !== 1 || !["mainnet", "devnet"].includes(r.cluster) || !isHash(r.root) || typeof r.copy !== "string" || !Number.isInteger(r.batch) || typeof r.lock !== "string" || typeof r.date !== "string" || !["accepted", "rejected"].includes(r.decision) || !r.terms || !Array.isArray(r.files) || !r.files.every((f) => isHash(f?.hash) && typeof f.name === "string") || !idx(r.sample) || !idx(r.failed) || !sig(r.buyer) || !sig(r.operator)) throw new Error("This is not a valid Claspero receipt.");
 	return r;
 }
+/** Which of the two signatures are correct for this exact receipt. The same wallet cannot sign for both sides. */
+export async function signedBy(r: Receipt): Promise<{ buyer: boolean; operator: boolean; both: boolean }> {
+	const t = await receiptText(r), [buyer, operator] = await Promise.all([r.buyer, r.operator].map((s) => s ? validSig(s, t) : false));
+	return { buyer, operator, both: buyer && operator && r.buyer!.address !== r.operator!.address };
+}
