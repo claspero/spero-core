@@ -4,3 +4,9 @@ export function missChance(files: number, bad: number, sample: number): number {
 	let p = 1; for (let i = 0; i < sample; i++) p *= Math.max(0, files - bad - i) / (files - i);
 	return p;
 }
+/** The smallest sample that misses all of the `bad` files with a chance of `chance` or less. */
+export function sampleFor(files: number, bad: number, chance: number): number {
+	if (!(chance >= 0 && chance <= 1) || bad < 1) throw new Error("Set one bad file or more, and a chance from 0 to 1.");
+	let n = 0; while (missChance(files, bad, n) > chance) n++;
+	return n;
+}

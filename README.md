@@ -42,6 +42,7 @@ if (l.state === "ready" && l.root === b.root) {
 | Function | What it does |
 |---|---|
 | `missChance(files, bad, sample)` | The chance that a random sample misses every bad file. |
+| `sampleFor(files, bad, chance)` | The smallest sample that keeps this chance at or below a limit. |
 
 ## What it cannot do
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.3.0
+
+- `sampleFor`: the smallest sample that keeps the chance of a miss at or below a limit.
+
 ## v0.2.0
 
 - `missChance`: the chance that a random sample misses every bad file.
