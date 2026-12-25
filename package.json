@@ -1,0 +1,46 @@
+{
+  "name": "spero-core",
+  "version": "0.1.0",
+  "description": "The library behind Claspero, an encrypted procurement protocol for robot training data on Solana.",
+  "license": "Apache-2.0",
+  "author": "Claspero",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "prepare": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/claspero/spero-core.git"
+  },
+  "homepage": "https://docs.claspero.com",
+  "keywords": [
+    "claspero",
+    "solana",
+    "robotics",
+    "training-data",
+    "encryption",
+    "usdc"
+  ],
+  "devDependencies": {
+    "@types/node": "26.1.1",
+    "typescript": "5.9.3"
+  }
+}

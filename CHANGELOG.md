@@ -1,0 +1,10 @@
+# Changelog
+
+## v0.1.0
+
+- Sealed briefs: one numbered copy for each operator.
+- Batch files: each recording has its own key, and one hash covers all files and keys.
+- Lock on Solana with the Memo program. The first valid lock counts.
+- Random sample from a block that comes after the lock.
+- Receipts that two wallets sign.
+- Direct USDC payments on devnet that name one batch.
