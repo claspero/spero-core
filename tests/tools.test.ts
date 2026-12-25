@@ -47,3 +47,8 @@ test("a receipt shows who signed it", async () => {
 test("a receipt finds an exact copy of a sold file", async () => {
 	const r = await receipt(); assert.equal(await core.soldAs(r, new Blob(["one"])), "one.csv"); assert.equal(await core.soldAs(r, new Blob(["one "])), null);
 });
+test("a copy number shows which operator got the brief", async () => {
+	const [a, b] = await Promise.all([core.newKeys(), core.newKeys()]);
+	const { order: o } = await core.sealOrder(brief, "devnet", a.pub, [{ name: "A", key: a.pub, part: "" }, { name: "B", key: b.pub, part: "" }]);
+	assert.equal(core.copyOwner(o, `{"copy":"${o.copies[1].copy}"}`)?.name, "B"); assert.equal(core.copyOwner(o, "no number"), null);
+});

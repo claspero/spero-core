@@ -32,3 +32,5 @@ export function readCopy(v: unknown): Copy {
 	if (c?.claspero !== "brief" || c.v !== 1 || !/^[\w-]{22}$/.test(c.copy) || !isPub(c.buyer) || !["mainnet", "devnet"].includes(c.cluster) || typeof c.task !== "string" || typeof c.part !== "string" || !Array.isArray(c.taskRules) || !c.rules || !c.terms || briefError(c)) throw new Error("This is not a valid Claspero brief.");
 	return c;
 }
+/** The operator that got this copy number. Use it when you find a brief in a wrong place. */
+export const copyOwner = (o: Order, text: string) => o.copies.find((c) => text.includes(c.copy)) ?? null;

@@ -50,6 +50,7 @@ if (l.state === "ready" && l.root === b.root) {
 | `finalTotal(payments)` | The sum of the payments that are final on Solana. |
 | `signedBy(receipt)` | Shows which signatures are correct, and refuses one wallet for both sides. |
 | `soldAs(receipt, file)` | Finds a recording that is in a receipt. |
+| `copyOwner(order, text)` | Finds the operator that got a copy of the brief. |
 
 ## What it cannot do
 

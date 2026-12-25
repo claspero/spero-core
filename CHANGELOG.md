@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.10.0
+
+- `copyOwner`: find the operator that got a copy of the brief from its copy number.
+
 ## v0.9.0
 
 - `soldAs`: find an exact copy of a sold recording.
