@@ -46,6 +46,8 @@ if (l.state === "ready" && l.root === b.root) {
 | `pickKeys(root, keys, positions)` | A key file with only the selected keys, for example the sample. |
 | `openFiles(batch, keyFile)` | Opens each file that has a key, one at a time. |
 | `batchError(manifest, brief)` | Compares a batch with the brief that it answers. |
+| `amountDue(price, files)` | The USDC units for a number of files. |
+| `finalTotal(payments)` | The sum of the payments that are final on Solana. |
 
 ## What it cannot do
 

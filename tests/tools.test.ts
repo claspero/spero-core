@@ -31,3 +31,7 @@ test("a batch must agree with its brief", async () => {
 	assert.equal(core.batchError(m, c), null); assert.match(core.batchError(m, { ...c, copy: "x" })!, /order copy/);
 	assert.match(core.batchError(m, { ...c, cluster: "mainnet" })!, /network/); assert.match(core.batchError(m, { ...c, batchSize: 25 })!, /3 files.*25/);
 });
+test("the amount due and the amount paid", () => {
+	assert.equal(core.amountDue("4.5", 25), 112500000n); assert.equal(core.amountDue("free", 25), null); assert.throws(() => core.amountDue("4", 1.5));
+	const p = { signature: "", from: "" }; assert.equal(core.finalTotal([{ ...p, amount: 5n, final: true }, { ...p, amount: 7n, final: false }]), 5n);
+});

@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.7.0
+
+- `amountDue` and `finalTotal`: compare the price of a batch with its final payments.
+
 ## v0.6.0
 
 - `batchError`: compare the order copy, the network and the number of files with the brief.

@@ -59,3 +59,10 @@ export async function balances(owner: string): Promise<{ sol: number; usdc: bigi
 	const r = await rpc<{ value: [{ lamports: number } | null, { data: { parsed?: { info: { tokenAmount: { amount: string } } } } } | null] }>(FULL.devnet, "getMultipleAccounts", [[owner, await usdcAccount(owner)], { encoding: "jsonParsed", commitment: "confirmed" }]);
 	return { sol: (r.value[0]?.lamports ?? 0) / 1e9, usdc: BigInt(r.value[1]?.data.parsed?.info.tokenAmount.amount ?? 0) };
 }
+/** USDC units for `files` files at the price of the brief. Null: the price is not a USDC amount. */
+export function amountDue(price: string, files: number): bigint | null {
+	if (!Number.isSafeInteger(files) || files < 0) throw new Error("Set a whole number of files.");
+	const one = units(price); return one === null ? null : one * BigInt(files);
+}
+/** Adds the final payments. A payment that is not final can still disappear. */
+export const finalTotal = (list: Payment[]) => list.reduce((n, p) => p.final ? n + p.amount : n, 0n);
